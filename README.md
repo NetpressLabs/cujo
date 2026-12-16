@@ -1,7 +1,9 @@
 # cujo
 
+[![Rust](https://img.shields.io/badge/Rust-2024_edition-DEA584.svg?logo=rust&logoColor=white)](Cargo.toml)
 [![CI](https://github.com/netpresslabs/cujo/actions/workflows/ci.yml/badge.svg)](https://github.com/netpresslabs/cujo/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/netpresslabs/cujo)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/netpresslabs/cujo.svg)](https://github.com/netpresslabs/cujo/releases/latest)
+[![License](https://img.shields.io/github/license/netpresslabs/cujo.svg)](LICENSE)
 
 Sometimes you just want your scans. The `cujo` command fetches PDF scans from a scan server that shares
 them over WebDAV, without opening a browser or a desktop app.
