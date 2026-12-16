@@ -1,16 +1,35 @@
-# cujo
+# cujo scan retriever
 
 [![Rust](https://img.shields.io/badge/Rust-2024_edition-DEA584.svg?logo=rust&logoColor=white)](Cargo.toml)
 [![CI](https://github.com/netpresslabs/cujo/actions/workflows/ci.yml/badge.svg)](https://github.com/netpresslabs/cujo/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/netpresslabs/cujo.svg)](https://github.com/netpresslabs/cujo/releases/latest)
 [![License](https://img.shields.io/github/license/netpresslabs/cujo.svg)](LICENSE)
 
-Sometimes you just want your scans. The `cujo` command fetches PDF scans from a scan server that shares
-them over WebDAV, without opening a browser or a desktop app.
+The [lambada scan server](https://github.com/woodie/lambada) serves the
+scans from an old scanner (one that needs an open relay) over WebDAV, so a
+web browser, Finder, File Explorer and other WebDAV apps can all reach them.
+Each comes with extra steps, though: browsers warn about every download over
+plain HTTP, and mounting the folder means connect-as-guest dialogs and
+remembering to disconnect.
 
-![cujo listing the scans on a scan server](docs/example.png)
+<img align="left" width="128" src="docs/art_smaller.png">
 
-The first run asks for the server's address and remembers it. To take the scans off the server:
+Fear not, now we have the cujo scan retriever for the command line, on macOS
+and Windows: the quickest way to grab your scans when you're already in a
+terminal. Set it up once with your scan server's address, and from then on
+a bare `cujo` lists your scans, and `cujo move` brings them all home to
+`~/Downloads/` and clears them off the server, with no warnings or dialogs to
+click through.
+<br clear="all">
+
+On the first run, `cujo` asks for a hostname or IP address (e.g.
+`10.0.1.111`) and remembers it once the server answers, so a mistyped
+address is never saved. Each scan is listed with its size and age, newest
+first, worded the way lambada's web page shows them:
+
+<img src="docs/example.png" width="405" height="172">
+
+To take the scans off the server:
 
 ```
 % cujo move
@@ -36,8 +55,6 @@ Moving 1797452567.pdf to ~/Downloads/
 
 ## How it behaves
 
-- **The server is remembered.** The first run asks for its address, and `cujo` saves it in
-  `~/.config/cujo/server` once the server answers, so a mistyped address is never saved.
 - **A scan is a file named like `1797452567.pdf`:** ten digits and `.pdf`, the names the server
   gives emailed scans. Other files on the server are listed but never fetched, moved or deleted.
 - **Moving is the safe way to empty the server.** It deletes a scan only after its download is
@@ -45,6 +62,15 @@ Moving 1797452567.pdf to ~/Downloads/
   scan's own name.
 - **Deleting asks first.** In a script, where nobody can answer, `delete` refuses unless you pass
   `-y`.
+
+## Compatibility
+
+The `cujo` command works with any WebDAV folder that allows guest access: it
+lists the folder with a WebDAV `PROPFIND`, and downloads or deletes each file
+at its own address. Enter the folder's address, like `10.0.1.111` or
+`10.0.1.111:8081/scans/`. The [lambada scan
+server](https://github.com/woodie/lambada)'s nginx config
+(`service/lambada.nginx.conf`) is one such server.
 
 ## Installing
 
