@@ -17,6 +17,15 @@ server. It exists to be a pleasant way to grab scans from a terminal, and
 to give the Rust libraries a real user, the way Zouk and Huck do for Swift
 and Kotlin.
 
+## Writing the name
+
+Write `cujo`, lowercase in code formatting, whenever it means the command
+doing something (`cujo move`, "the first run, `cujo` asks"). "Cujo", as a
+proper noun, is only for the README's playful copy, where it's the dog
+("Cujo doesn't mess around") and the title, "Cujo scan retriever" (Woodie,
+2026-12-16). Zouk and Huck are capitalized throughout, as app names; cujo
+is a command first.
+
 ## Design decisions
 
 - **Commands, settled in conversation 2026-12-16:** bare `cujo` lists;
