@@ -35,7 +35,7 @@ fn main() {
                     "names the server, then shows each name, size and age, like the browser page",
                     {
                         expect(result).to(equal(
-                            "Available Files at 10.0.1.111\n\
+                            "Available files at 10.0.1.111\n\
                          1797452567.pdf  159 KB  about 2 hours ago\n\
                          1797452537.pdf  282 KB  about 2 hours ago\n",
                         ));
@@ -52,7 +52,7 @@ fn main() {
 
                 it!("lines up the columns", {
                     expect(result).to(equal(
-                        "Available Files at 10.0.1.111\n\
+                        "Available files at 10.0.1.111\n\
                          1797452567.pdf    159 KB  10 minutes ago\n\
                          notes.txt       42 bytes  3 days ago\n",
                     ));

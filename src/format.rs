@@ -25,7 +25,7 @@ pub fn format_listing(address: &str, entries: &[Entry], now: SystemTime) -> Stri
         .map(|row| row.1.chars().count())
         .max()
         .unwrap_or(0);
-    let heading = format!("Available Files at {address}\n");
+    let heading = format!("Available files at {address}\n");
     rows.iter().fold(heading, |listing, (name, size, age)| {
         listing + &format!("{name:<name_width$}  {size:>size_width$}  {age}\n")
     })
