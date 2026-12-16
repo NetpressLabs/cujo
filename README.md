@@ -1,4 +1,4 @@
-# cujo scan retriever
+# Cujo scan retriever
 
 [![Rust](https://img.shields.io/badge/Rust-2024_edition-DEA584.svg?logo=rust&logoColor=white)](Cargo.toml)
 [![CI](https://github.com/netpresslabs/cujo/actions/workflows/ci.yml/badge.svg)](https://github.com/netpresslabs/cujo/actions/workflows/ci.yml)
@@ -14,12 +14,13 @@ remembering to disconnect.
 
 <img align="left" width="128" src="docs/art_smaller.png">
 
-Fear not, now we have the cujo scan retriever for the command line:
-the quickest way to grab your scans when you're already in a
-terminal. Set it up once with your scan server's address, and from then on
-a bare `cujo` lists your scans, and `cujo move` brings them all home to
-`~/Downloads/` and clears them off the server, with no warnings or dialogs to
-click through.
+Fear not, now we have the Cujo scan retriever for the command line:
+the quickest way to grab your scans when you're already in a terminal. 
+Your time valuable and you want your scans right away. Fortunately,
+Cujo doesn't mess around. Set it up once with your scan server's address, 
+and from then on a bare `cujo` lists your scans, and `cujo move` brings
+them all home to `~/Downloads/` and clears them off the server, 
+with no warnings or dialogs to click through. 
 <br clear="all">
 
 On the first run, `cujo` asks for a hostname or IP address (e.g.
