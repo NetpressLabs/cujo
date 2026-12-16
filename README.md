@@ -7,25 +7,43 @@ Sometimes you just want your scans. The `cujo` command fetches PDF scans from a 
 them over WebDAV, without opening a browser or a desktop app.
 
 ```
-cujo                    # list the scans on the remembered server
-cujo fetch              # download every new scan, then quit
-cujo clean              # delete the scans already downloaded from the server
-cujo list 10.0.1.111    # name a server, which is remembered from then on
+% cujo
+What address: 10.0.1.111
+1797452567.pdf   159 KB   about 2 hours ago
+1797452537.pdf   282 KB   about 2 hours ago
+
+% cujo move
+Moving 1797452567.pdf to ~/Downloads/
+Moving 1797452537.pdf to ~/Downloads/
 ```
 
-Only the command line works so far: `cujo` reads the arguments above and prints what it would do.
-Listing, fetching and cleaning come next.
+## Commands
+
+| Command | What it does |
+|---|---|
+| `cujo` | Lists everything on the server, newest first. |
+| `cujo fetch` | Downloads every scan to `~/Downloads/`, skipping scans already there. |
+| `cujo move` | Downloads every scan, then deletes it from the server. |
+| `cujo delete` | Deletes every scan from the server, after listing them and asking. |
+| `cujo help` | Shows the full help. |
+
+| Option | |
+|---|---|
+| `-s ADDRESS` | Uses a different server, and remembers it from then on. |
+| `-o DIR` | Saves scans in `DIR` in place of `~/Downloads/` (`fetch` and `move`). |
+| `-y` | Deletes without asking (`delete`). |
 
 ## How it behaves
 
-- **The server is remembered.** Name it once and leave it off after that. Running `cujo` with no
-  remembered server asks for one.
-- **Scans go to the current directory,** like `curl -O`, `wget` and `scp`. Use `-o DIR` to put
-  them somewhere else, and `cujo fetch` prints the full path of where they went.
-- **Fetching skips scans you already have,** so running it twice does nothing the second time.
-- **Cleaning only deletes what's been downloaded.** The `cujo` command keeps a record of what it
-  fetched, so `clean` never removes a scan you haven't pulled yet, whichever directory you run it
-  from.
+- **The server is remembered.** The first run asks for its address, and `cujo` saves it in
+  `~/.config/cujo/server` once the server answers, so a mistyped address is never saved.
+- **A scan is a file named like `1797452567.pdf`:** ten digits and `.pdf`, the names the server
+  gives emailed scans. Other files on the server are listed but never fetched, moved or deleted.
+- **Moving is the safe way to empty the server.** It deletes a scan only after its download is
+  complete and the size matches the server's. A partial download is never left behind under the
+  scan's own name.
+- **Deleting asks first.** In a script, where nobody can answer, `delete` refuses unless you pass
+  `-y`.
 
 ## Installing
 
@@ -45,7 +63,9 @@ make check    # both, quiet unless something fails
 ```
 
 The specs use [rsspec](https://crates.io/crates/rsspec) for nested `describe`/`context`/`it`
-output and [expect-rust](https://crates.io/crates/expect-rust) for matchers.
+output and [expect-rust](https://crates.io/crates/expect-rust) for matchers. They cover parsing
+the arguments, reading the server's `PROPFIND` reply (from a saved copy, in `tests/fixtures/`),
+and formatting the listing, without needing a server.
 
 ## License
 

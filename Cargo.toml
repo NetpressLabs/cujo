@@ -7,11 +7,27 @@ license = "MIT"
 repository = "https://github.com/netpresslabs/cujo"
 
 [dependencies]
+httpdate = "1.0.4"
+humane-rust = "0.1.0"
+quick-xml = "0.42.0"
+ureq = { version = "3.6.0", default-features = false }
 
 [dev-dependencies]
 expect-rust = "0.1.0"
 rsspec = "0.7.1"
 
 [[test]]
-name = "parse"
+name = "args"
+harness = false
+
+[[test]]
+name = "address"
+harness = false
+
+[[test]]
+name = "listing"
+harness = false
+
+[[test]]
+name = "format"
 harness = false
