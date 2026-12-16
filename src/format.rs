@@ -23,7 +23,7 @@ pub fn format_listing(entries: &[Entry], now: SystemTime) -> String {
         .max()
         .unwrap_or(0);
     rows.iter()
-        .map(|(name, size, age)| format!("{name:<name_width$}   {size:>size_width$}   {age}\n"))
+        .map(|(name, size, age)| format!("{name:<name_width$}  {size:>size_width$}  {age}\n"))
         .collect()
 }
 
