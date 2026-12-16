@@ -1,0 +1,64 @@
+# Picking up cujo in a new Cowork session
+
+Cross-project conventions (git locks, pushing, comments, code style, test
+structure) are in `~/workspace/woodie/docs/COWORK.md`.
+
+## What this is
+
+A command-line client for lambada's scan server: list, fetch, move and
+delete the PDF scans it shares over WebDAV (nginx on port 80 on the scan
+Pi, 10.0.1.111 at home). Started 2026-12-16 as the first real program
+built in Rust, using `humane-rust` for sizes and ages and `expect-rust`
+with rsspec for the specs. Created in the NetpressLabs org, like every new
+project since that date.
+
+It isn't needed: the browser page and WebDAV apps already reach the
+server. It exists to be a pleasant way to grab scans from a terminal, and
+to give the Rust libraries a real user, the way Zouk and Huck do for Swift
+and Kotlin.
+
+## Design decisions
+
+- **Commands, settled in conversation 2026-12-16:** bare `cujo` lists;
+  `fetch`, `move` and `delete` act on every scan; `help` prints a man-page
+  style text built into the binary. No `list` keyword, no `clean`, no file
+  names as arguments, and no interactive menu (Woodie dislikes pico-style
+  menus). File names can be added later if a real need shows up.
+- **A scan is `^[0-9]{10}\.pdf$`,** the same rule lambada's own cleanup
+  uses (`attachments.go`'s `scanName`). Uploaded files are listed but never
+  fetched, moved or deleted, so they stay until someone deletes them in the
+  browser or a WebDAV app.
+- **The server is an option (`-s`), never a positional argument.** It's
+  typed once, so a positional slot would only make it ambiguous with a
+  command. The first run asks ("What address:") and the address is saved in
+  `~/.config/cujo/server` only after the server answers.
+- **Downloads go to `~/Downloads/`,** not the current directory. Woodie
+  chose that over `curl -O`'s behavior because every file is a scan, and
+  scans scattered across folders would be hard to find. `-o DIR` overrides.
+- **`move` is the safe way to empty the server:** each scan is downloaded
+  to `.NAME.part`, its size checked against the server's, renamed, and only
+  then deleted. `delete` lists and asks y/N, and refuses without `-y` when
+  stdin isn't a terminal.
+- **Listing output matches the browser page:** an "Available files at
+  ADDRESS" heading, then name, size and age, two spaces between columns,
+  newest first.
+- **Dependencies are small and blocking:** `ureq` without default features
+  (no TLS; the server is plain HTTP), `quick-xml`, `httpdate`. `reqwest_dav`
+  was considered and passed over because it brings tokio and async for
+  three kinds of request; `rustydav` is GPL.
+
+## Testing
+
+Everything except the network is a pure function with rsspec specs:
+arguments, addresses, the `PROPFIND` reply (a real reply from the Pi saved
+in `tests/fixtures/lambada.xml`) and the listing format. The network code
+in `src/server.rs` was tried by hand against the Pi (list and fetch only,
+never delete) and against a throwaway Python WebDAV stand-in for move and
+delete. Run the binary with `HOME` pointed at a scratch folder when
+testing, so the real `~/Downloads` and `~/.config/cujo` aren't touched.
+
+## Still to do
+
+- A tagged release with binaries, a Homebrew tap and a winget manifest
+  (`NetpressLabs.Cujo`, command `cujo`).
+- Publishing to crates.io: the name `cujo` was free on 2026-12-16.

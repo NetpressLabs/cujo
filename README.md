@@ -6,16 +6,14 @@
 Sometimes you just want your scans. The `cujo` command fetches PDF scans from a scan server that shares
 them over WebDAV, without opening a browser or a desktop app.
 
-```
-% cujo
-What address: 10.0.1.111
-Available files at 10.0.1.111
-1797452567.pdf  159 KB  about 2 hours ago
-1797452537.pdf  282 KB  about 2 hours ago
+![cujo listing the scans on a scan server](docs/example.png)
 
+The first run asks for the server's address and remembers it. To take the scans off the server:
+
+```
 % cujo move
+Moving 1797460314.pdf to ~/Downloads/
 Moving 1797452567.pdf to ~/Downloads/
-Moving 1797452537.pdf to ~/Downloads/
 ```
 
 ## Commands
