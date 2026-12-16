@@ -9,6 +9,7 @@ them over WebDAV, without opening a browser or a desktop app.
 ```
 % cujo
 What address: 10.0.1.111
+Available Files at 10.0.1.111
 1797452567.pdf  159 KB  about 2 hours ago
 1797452537.pdf  282 KB  about 2 hours ago
 

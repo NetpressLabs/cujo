@@ -4,7 +4,10 @@ use humane_rust::{TimeOptions, distance_in_time, human_size};
 
 use crate::listing::Entry;
 
-pub fn format_listing(entries: &[Entry], now: SystemTime) -> String {
+pub fn format_listing(address: &str, entries: &[Entry], now: SystemTime) -> String {
+    if entries.is_empty() {
+        return format!("No files at {address}\n");
+    }
     let rows: Vec<(&str, String, String)> = entries
         .iter()
         .map(|entry| {
@@ -22,9 +25,10 @@ pub fn format_listing(entries: &[Entry], now: SystemTime) -> String {
         .map(|row| row.1.chars().count())
         .max()
         .unwrap_or(0);
-    rows.iter()
-        .map(|(name, size, age)| format!("{name:<name_width$}  {size:>size_width$}  {age}\n"))
-        .collect()
+    let heading = format!("Available Files at {address}\n");
+    rows.iter().fold(heading, |listing, (name, size, age)| {
+        listing + &format!("{name:<name_width$}  {size:>size_width$}  {age}\n")
+    })
 }
 
 pub fn display_dir(dir: &std::path::Path, home: &std::path::Path) -> String {

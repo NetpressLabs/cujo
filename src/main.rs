@@ -48,9 +48,8 @@ fn run(invocation: Invocation) -> Result<(), String> {
 
     let scans: Vec<&Entry> = entries.iter().filter(|entry| entry.is_scan()).collect();
     match invocation.command {
-        Command::List if entries.is_empty() => println!("No files on {address}"),
-        Command::List => print!("{}", format_listing(&entries, SystemTime::now())),
-        _ if scans.is_empty() => println!("No scans on {address}"),
+        Command::List => print!("{}", format_listing(&address, &entries, SystemTime::now())),
+        _ if scans.is_empty() => println!("No scans at {address}"),
         Command::Fetch => fetch(&server, &scans, invocation.dir, false)?,
         Command::Move => fetch(&server, &scans, invocation.dir, true)?,
         Command::Delete => delete(&server, &scans, &address, invocation.yes)?,
