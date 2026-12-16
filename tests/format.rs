@@ -26,37 +26,44 @@ fn main() {
         describe!("cujo::format::format_listing", {
             context!("with two scans from two hours ago", {
                 before_each!(result: String = format_listing(
+                    "10.0.1.111",
                     &[entry("1797452567.pdf", 158751, 1797452567), entry("1797452537.pdf", 282399, 1797452537)],
                     now(),
                 ));
 
-                it!("shows each name, size and age, like the browser page", {
-                    expect(result).to(equal(
-                        "1797452567.pdf   159 KB   about 2 hours ago\n\
-                         1797452537.pdf   282 KB   about 2 hours ago\n",
-                    ));
-                });
+                it!(
+                    "names the server, then shows each name, size and age, like the browser page",
+                    {
+                        expect(result).to(equal(
+                            "Available files at 10.0.1.111\n\
+                         1797452567.pdf  159 KB  about 2 hours ago\n\
+                         1797452537.pdf  282 KB  about 2 hours ago\n",
+                        ));
+                    }
+                );
             });
 
             context!("with names and sizes of different widths", {
                 before_each!(result: String = format_listing(
+                    "10.0.1.111",
                     &[entry("1797452567.pdf", 158751, NOW - 600), entry("notes.txt", 42, NOW - 3 * 86400)],
                     now(),
                 ));
 
                 it!("lines up the columns", {
                     expect(result).to(equal(
-                        "1797452567.pdf     159 KB   10 minutes ago\n\
-                         notes.txt        42 bytes   3 days ago\n",
+                        "Available files at 10.0.1.111\n\
+                         1797452567.pdf    159 KB  10 minutes ago\n\
+                         notes.txt       42 bytes  3 days ago\n",
                     ));
                 });
             });
 
             context!("with nothing on the server", {
-                before_each!(result: String = format_listing(&[], now()));
+                before_each!(result: String = format_listing("10.0.1.111", &[], now()));
 
-                it!("is empty", {
-                    expect(result).to(be_empty());
+                it!("says there are no files", {
+                    expect(result).to(equal("No files at 10.0.1.111\n"));
                 });
             });
         });
