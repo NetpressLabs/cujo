@@ -26,7 +26,7 @@ On the first run, `cujo` asks for a hostname or IP address (e.g.
 `10.0.1.111`) and remembers it once the server answers, so a mistyped
 address is never saved. Each scan is listed with its size and age.
 
-<img src="docs/example.png" width="405" height="172">
+<img src="docs/example.png" width="608" height="258">
 
 To take the scans off the server:
 
