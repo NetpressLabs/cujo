@@ -1,0 +1,17 @@
+[package]
+name = "cujo"
+version = "0.1.0"
+edition = "2024"
+description = "Fetch your scans from a WebDAV scan server, from the command line"
+license = "MIT"
+repository = "https://github.com/netpresslabs/cujo"
+
+[dependencies]
+
+[dev-dependencies]
+expect-rust = "0.1.0"
+rsspec = "0.7.1"
+
+[[test]]
+name = "parse"
+harness = false
