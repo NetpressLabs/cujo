@@ -14,8 +14,8 @@ remembering to disconnect.
 
 <img align="left" width="128" src="docs/art_smaller.png">
 
-Fear not, now we have the cujo scan retriever for the command line, on macOS
-and Windows: the quickest way to grab your scans when you're already in a
+Fear not, now we have the cujo scan retriever for the command line:
+the quickest way to grab your scans when you're already in a
 terminal. Set it up once with your scan server's address, and from then on
 a bare `cujo` lists your scans, and `cujo move` brings them all home to
 `~/Downloads/` and clears them off the server, with no warnings or dialogs to
@@ -24,8 +24,7 @@ click through.
 
 On the first run, `cujo` asks for a hostname or IP address (e.g.
 `10.0.1.111`) and remembers it once the server answers, so a mistyped
-address is never saved. Each scan is listed with its size and age, newest
-first, worded the way lambada's web page shows them:
+address is never saved. Each scan is listed with its size and age.
 
 <img src="docs/example.png" width="405" height="172">
 
