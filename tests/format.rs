@@ -2,7 +2,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use std::path::Path;
 
-use cujo::format::{display_dir, format_listing};
+use cujo::format::{age, display_dir, format_listing};
 use cujo::listing::Entry;
 use expect_rust::*;
 use rsspec::*;
@@ -17,12 +17,50 @@ fn entry(name: &str, size: u64, seconds: u64) -> Entry {
     }
 }
 
+fn modified(at: Option<SystemTime>) -> Entry {
+    Entry {
+        name: "a.pdf".to_string(),
+        size: 7,
+        modified: at,
+    }
+}
+
+fn minutes_from_now(minutes: i64) -> Option<SystemTime> {
+    Some(UNIX_EPOCH + Duration::from_secs((NOW as i64 + minutes * 60) as u64))
+}
+
 fn now() -> SystemTime {
     UNIX_EPOCH + Duration::from_secs(NOW)
 }
 
 fn main() {
     rsspec::run(|_| {
+        describe!("cujo::format::age", {
+            context!("for a scan from 3 minutes ago", {
+                before_each!(result: String = age(&modified(minutes_from_now(-3)), now()));
+
+                it!("uses humane-rust's wording", {
+                    expect(result).to(equal("3 minutes ago"));
+                });
+            });
+
+            context!("when the server's clock is ahead of this computer's", {
+                before_each!(result: String = age(&modified(minutes_from_now(3)), now()));
+
+                it!("says \"in 3 minutes\" rather than \"ago\"", {
+                    expect(result).to(equal("in 3 minutes"));
+                });
+            });
+
+            context!("with no date", {
+                before_each!(result: String = age(&modified(None), now()));
+
+                it!("falls back to \"an unknown time\"", {
+                    expect(result).to(equal("an unknown time"));
+                });
+            });
+        });
+
         describe!("cujo::format::format_listing", {
             context!("with two scans from two hours ago", {
                 before_each!(result: String = format_listing(
