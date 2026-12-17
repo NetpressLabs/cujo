@@ -28,9 +28,9 @@ dependencies = [
 
 [[package]]
 name = "expect-rust"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "15f7970115b05f6639468ff63d3bdcfa50ee3a56827162cff902382d67a9c509"
+checksum = "88c29d0ba0aa11604abcf778a252571669ac707d594ca3b85bee6d492dd008ea"
 
 [[package]]
 name = "http"
@@ -56,9 +56,9 @@ checksum = "62d75c6c4b2ce8385bdbe2bd2355b3df6a50f75d42b18d460d05c6e094c025b3"
 
 [[package]]
 name = "humane-rust"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1207dc77cac19c58879a970d24778a0673c55cf1e0fbac802844d696ef01d537"
+checksum = "c8f7f569e37c66806c8c92b5587ee861cfe3d4997df47ffabfa8868144103698"
 
 [[package]]
 name = "itoa"
