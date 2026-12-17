@@ -78,6 +78,19 @@ Zouk's Homebrew setup is the example not to follow (a cask in a per-app
 tap, bumped by a dispatch). The setup for cujo (#3) should be the
 reference for how a release reaches Homebrew and winget.
 
+How Homebrew works now (2026-12-16):
+
+- One tap for the org, `NetpressLabs/homebrew-tap`, so later tools join
+  it as `netpresslabs/tap/NAME`.
+- The formula installs the release's Mac binary, not a source build.
+  `brew style` rejects `url` inside `on_arm`/`on_intel`, so it picks with
+  `if Hardware::CPU.arm?`.
+- Homebrew refuses untrusted taps, so users run
+  `brew trust netpresslabs/tap` first. That works before the tap is added.
+- The release's `homebrew` job runs the tap's `bin/bump`, which takes
+  each archive's checksum from `SHA256SUMS`. It pushes with a deploy key
+  that can only write to the tap, so no personal token is involved.
+
 ## Specs that match lambada's
 
 Where cujo and lambada's web page do the same job (reading the `PROPFIND`
@@ -89,6 +102,6 @@ next-caltrain-kotlin compare.
 
 ## Still to do
 
-- Homebrew (#3) and winget (#4), from binaries built by a release
-  workflow on each `v*` tag.
+- winget (#4): manifests for `NetpressLabs.Cujo`, checked against the
+  1.28.0 schemas, not yet submitted to `microsoft/winget-pkgs`.
 - Publishing to crates.io: the name `cujo` was free on 2026-12-16.

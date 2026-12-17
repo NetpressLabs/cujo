@@ -74,9 +74,17 @@ server](https://github.com/woodie/lambada)'s nginx config
 
 ## Installing
 
+On a Mac, install it with Homebrew. Homebrew loads formulae only from taps you trust, so trust the
+NetpressLabs tap once, then install:
+
+```
+brew trust netpresslabs/tap
+brew install netpresslabs/tap/cujo
+```
+
 Each [release](https://github.com/netpresslabs/cujo/releases/latest) has a build for Apple silicon and
 Intel Macs (`.tar.gz`) and for Windows on x64 and ARM (`.zip`). Unpack it and put `cujo` (or `cujo.exe`)
-somewhere on your `PATH`. Homebrew and winget are on the way.
+somewhere on your `PATH`. A winget package is on the way.
 
 With Rust installed, you can also build it with Cargo:
 
