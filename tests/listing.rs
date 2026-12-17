@@ -139,6 +139,7 @@ fn main() {
             });
 
             context!("when the reply isn't XML", {
+                // Regression: an HTML error page used to parse as an empty listing.
                 before_each!(result: Result<Vec<Entry>, String> = parse_listing("<html><body>405 Not Allowed"));
 
                 it!("returns an error", {
