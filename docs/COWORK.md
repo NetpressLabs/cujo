@@ -102,6 +102,9 @@ next-caltrain-kotlin compare.
 
 ## Still to do
 
-- winget (#4): manifests for `NetpressLabs.Cujo`, checked against the
-  1.28.0 schemas, not yet submitted to `microsoft/winget-pkgs`.
+- winget (#4): `NetpressLabs.Cujo` 0.1.1 was submitted 2026-12-16 as
+  microsoft/winget-pkgs#509102, with komac from the woodie/winget-pkgs
+  fork. Once it merges, the README's Installing gets the winget line, and
+  later versions need either `komac update` run per release or a release
+  job with a token that can open public PRs.
 - Publishing to crates.io: the name `cujo` was free on 2026-12-16.
