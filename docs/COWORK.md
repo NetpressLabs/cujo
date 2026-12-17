@@ -75,8 +75,8 @@ Uploading, renaming and single-file actions stay out: `curl -T` can `PUT`
 a file, and the browser page and WebDAV apps cover the rest.
 
 Zouk's Homebrew setup is the example not to follow (a cask in a per-app
-tap, bumped by a dispatch). cujo's (#3) should be the reference for how
-a release reaches Homebrew and winget.
+tap, bumped by a dispatch). The setup for cujo (#3) should be the
+reference for how a release reaches Homebrew and winget.
 
 ## Specs that match lambada's
 
