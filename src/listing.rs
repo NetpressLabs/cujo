@@ -39,11 +39,15 @@ pub fn parse_listing(xml: &str) -> Result<Vec<Entry>, String> {
     let mut entries = Vec::new();
     let mut response = Response::default();
     let mut text = String::new();
+    let mut multistatus = false;
     loop {
         match reader.read_event() {
-            Err(error) => return Err(format!("unreadable listing: {error}")),
+            Err(_) => return Err("unreadable listing".to_string()),
             Ok(Event::Eof) => break,
-            Ok(Event::Start(_)) => text.clear(),
+            Ok(Event::Start(element)) => {
+                multistatus |= element.local_name().as_ref() == "multistatus";
+                text.clear();
+            }
             Ok(Event::Empty(element)) if element.local_name().as_ref() == "collection" => {
                 response.collection = true;
             }
@@ -75,6 +79,9 @@ pub fn parse_listing(xml: &str) -> Result<Vec<Entry>, String> {
             }
             Ok(_) => {}
         }
+    }
+    if !multistatus {
+        return Err("unreadable listing".to_string());
     }
     entries.sort_by_key(|entry| std::cmp::Reverse(entry.modified));
     Ok(entries)
