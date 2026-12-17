@@ -66,8 +66,29 @@ never delete) and against a throwaway Python WebDAV stand-in for move and
 delete. Run the binary with `HOME` pointed at a scratch folder when
 testing, so the real `~/Downloads` and `~/.config/cujo` aren't touched.
 
+## Scope: done after three things
+
+Keep cujo small (Woodie, 2026-12-16). It's complete once it 1) uses
+humane-rust for real, 2) grabs scans quickly, and 3) is an example of
+distributing a command-line tool with Homebrew and winget done properly.
+Uploading, renaming and single-file actions stay out: `curl -T` can `PUT`
+a file, and the browser page and WebDAV apps cover the rest.
+
+Zouk's Homebrew setup is the example not to follow (a cask in a per-app
+tap, bumped by a dispatch). cujo's (#3) should be the reference for how
+a release reaches Homebrew and winget.
+
+## Specs that match lambada's
+
+Where cujo and lambada's web page do the same job (reading the `PROPFIND`
+reply, wording sizes and ages), their specs should take the same approach:
+the same scenarios as contexts, one fact per `it`, each in its own
+language's idiom. Neither copies the other; both get adjusted, so a demo
+can put the two test runs side by side, the way next-caltrain-swift and
+next-caltrain-kotlin compare.
+
 ## Still to do
 
-- A tagged release with binaries, a Homebrew tap and a winget manifest
-  (`NetpressLabs.Cujo`, command `cujo`).
+- Homebrew (#3) and winget (#4), from binaries built by a release
+  workflow on each `v*` tag.
 - Publishing to crates.io: the name `cujo` was free on 2026-12-16.
