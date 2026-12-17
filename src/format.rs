@@ -1,3 +1,4 @@
+use std::path::{MAIN_SEPARATOR, Path};
 use std::time::SystemTime;
 
 use humane_rust::{TimeOptions, distance_in_time, human_size};
@@ -36,15 +37,15 @@ pub fn format_listing(address: &str, entries: &[Entry], now: SystemTime) -> Stri
     })
 }
 
-pub fn display_dir(dir: &std::path::Path, home: &std::path::Path) -> String {
+pub fn display_dir(dir: &Path, home: &Path) -> String {
     let shown = match dir.strip_prefix(home) {
         Ok(rest) if rest.as_os_str().is_empty() => "~".to_string(),
-        Ok(rest) => format!("~/{}", rest.display()),
+        Ok(rest) => format!("~{MAIN_SEPARATOR}{}", rest.display()),
         Err(_) => dir.display().to_string(),
     };
-    if shown.ends_with('/') {
+    if shown.ends_with(['/', MAIN_SEPARATOR]) {
         shown
     } else {
-        format!("{shown}/")
+        format!("{shown}{MAIN_SEPARATOR}")
     }
 }
