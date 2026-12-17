@@ -4,7 +4,7 @@ use std::path::{MAIN_SEPARATOR as SEP, PathBuf};
 
 use cujo::format::{age, display_dir, format_listing};
 use cujo::listing::Entry;
-use expect_rust::*;
+use expect::*;
 use rsspec::*;
 
 const NOW: u64 = 1797452567 + 2 * 60 * 60;

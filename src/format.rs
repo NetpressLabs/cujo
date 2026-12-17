@@ -1,7 +1,7 @@
 use std::path::{MAIN_SEPARATOR, Path};
 use std::time::SystemTime;
 
-use humane_rust::{TimeOptions, distance_in_time, human_size};
+use humane::{TimeOptions, distance_in_time, human_size};
 
 use crate::listing::Entry;
 

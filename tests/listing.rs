@@ -2,7 +2,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use cujo::address::percent_encode;
 use cujo::listing::{Entry, is_scan, parse_listing};
-use expect_rust::*;
+use expect::*;
 use rsspec::*;
 
 const NGINX_REPLY: &str = include_str!("fixtures/lambada.xml");

@@ -1,5 +1,5 @@
 use cujo::address::{base_url, file_url, percent_decode};
-use expect_rust::*;
+use expect::*;
 use rsspec::*;
 
 fn main() {
