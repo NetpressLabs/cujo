@@ -24,7 +24,9 @@ first run's address and `delete`'s y/N) need a real terminal, so check those by 
 
 A release is a tag. The `Release` workflow builds `cujo` for Apple silicon, Intel Macs, Windows x64 and
 Windows ARM, checks each native build runs, and attaches the archives and a `SHA256SUMS` file to the
-GitHub release.
+GitHub release. Its last job updates the Homebrew formula in
+[NetpressLabs/homebrew-tap](https://github.com/NetpressLabs/homebrew-tap) to the new archives and their
+checksums, using a deploy key that can push only to the tap (the `HOMEBREW_TAP_DEPLOY_KEY` secret).
 
 1. Bump `version` in `Cargo.toml` and commit it.
 2. Write the release notes in `docs/releases/vX.Y.Z.md` and commit them. The workflow publishes this file

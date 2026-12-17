@@ -83,3 +83,29 @@ jobs:
               --title "$GITHUB_REF_NAME" \
               --notes-file "docs/releases/$GITHUB_REF_NAME.md"
           fi
+
+  homebrew:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: NetpressLabs/homebrew-tap
+          ssh-key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
+      - name: Update the formula
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" -p SHA256SUMS -O "$RUNNER_TEMP/SHA256SUMS"
+          bin/bump Formula/cujo.rb "$GITHUB_REF_NAME" "$RUNNER_TEMP/SHA256SUMS"
+          git diff
+      - name: Push to the tap
+        run: |
+          if git diff --quiet; then
+            echo "The formula is already at $GITHUB_REF_NAME"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "cujo ${GITHUB_REF_NAME#v}"
+          git push
