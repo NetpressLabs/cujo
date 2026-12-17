@@ -74,8 +74,11 @@ server](https://github.com/woodie/lambada)'s nginx config
 
 ## Installing
 
-The plan is Homebrew on macOS and winget on Windows, from binaries attached to each GitHub release.
-Until then, build it with Cargo:
+Each [release](https://github.com/netpresslabs/cujo/releases/latest) has a build for Apple silicon and
+Intel Macs (`.tar.gz`) and for Windows on x64 and ARM (`.zip`). Unpack it and put `cujo` (or `cujo.exe`)
+somewhere on your `PATH`. Homebrew and winget are on the way.
+
+With Rust installed, you can also build it with Cargo:
 
 ```
 cargo install --git https://github.com/netpresslabs/cujo
@@ -85,14 +88,10 @@ cargo install --git https://github.com/netpresslabs/cujo
 
 ```
 make test     # the specs, with nested output
-make lint     # cargo fmt --check and clippy
-make check    # both, quiet unless something fails
+make check    # lint and specs, quiet unless something fails
 ```
 
-The specs use [rsspec](https://crates.io/crates/rsspec) for nested `describe`/`context`/`it`
-output and [expect-rust](https://crates.io/crates/expect-rust) for matchers. They cover parsing
-the arguments, reading the server's `PROPFIND` reply (from a saved copy, in `tests/fixtures/`),
-and formatting the listing, without needing a server.
+Testing and releasing are covered in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## License
 
