@@ -185,8 +185,7 @@ fn main() {
                 });
 
                 it!("lists every file, newest first", {
-                    expect(&first_column(&outcome.stdout))
-                        .to(equal(vec![NEWER_SCAN, UPLOAD, OLDER_SCAN]));
+                    expect(&first_column(&outcome.stdout)).to(equal(vec![NEWER_SCAN, UPLOAD, OLDER_SCAN]));
                 });
             });
 
@@ -206,8 +205,7 @@ fn main() {
                 before_each!(outcome: Outcome = run_cujo(&["fetch"], Setup::AlreadyDownloaded));
 
                 it!("skips them", {
-                    expect(&outcome.stdout)
-                        .to(contain_substring(&format!("Skipping {NEWER_SCAN}")));
+                    expect(&outcome.stdout).to(contain_substring(&format!("Skipping {NEWER_SCAN}")));
                 });
             });
 

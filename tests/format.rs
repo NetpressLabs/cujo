@@ -122,10 +122,7 @@ fn main() {
                 before_each!(result: String = display_dir(&std::env::temp_dir().join("scans"), &home()));
 
                 it!("shows the full path", {
-                    expect(result).to(equal(format!(
-                        "{}{SEP}",
-                        std::env::temp_dir().join("scans").display()
-                    )));
+                    expect(result).to(equal(format!("{}{SEP}", std::env::temp_dir().join("scans").display())));
                 });
             });
 

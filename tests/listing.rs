@@ -66,13 +66,11 @@ fn main() {
                 });
 
                 it!("reads the file's name and size", {
-                    expect(&(listing[0].name.as_str(), listing[0].size))
-                        .to(equal(("1797452567.pdf", 158751)));
+                    expect(&(listing[0].name.as_str(), listing[0].size)).to(equal(("1797452567.pdf", 158751)));
                 });
 
                 it!("reads the modified date", {
-                    expect(&listing[0].modified)
-                        .to(equal(Some(UNIX_EPOCH + Duration::from_secs(1797452569))));
+                    expect(&listing[0].modified).to(equal(Some(UNIX_EPOCH + Duration::from_secs(1797452569))));
                 });
             });
 
@@ -84,11 +82,7 @@ fn main() {
                 ])).unwrap());
 
                 it!("lists them newest first", {
-                    expect(&names(listing)).to(equal(vec![
-                        "newest.pdf",
-                        "older.pdf",
-                        "oldest.pdf",
-                    ]));
+                    expect(&names(listing)).to(equal(vec!["newest.pdf", "older.pdf", "oldest.pdf"]));
                 });
             });
 
