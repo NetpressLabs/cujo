@@ -1,5 +1,5 @@
 use cujo::args::{Command, Invocation, parse};
-use expect_rust::*;
+use expect::*;
 use rsspec::*;
 
 fn plain(command: Command) -> Result<Invocation, String> {

@@ -8,7 +8,7 @@ use std::thread;
 use std::time::{Duration, SystemTime};
 
 use cujo::address::{percent_decode, percent_encode};
-use expect_rust::*;
+use expect::*;
 use rsspec::*;
 
 const OLDER_SCAN: &str = "1797452567.pdf";
