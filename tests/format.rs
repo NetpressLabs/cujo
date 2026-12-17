@@ -1,6 +1,6 @@
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use std::path::Path;
+use std::path::{MAIN_SEPARATOR as SEP, PathBuf};
 
 use cujo::format::{age, display_dir, format_listing};
 use cujo::listing::Entry;
@@ -27,6 +27,10 @@ fn modified(at: Option<SystemTime>) -> Entry {
 
 fn minutes_from_now(minutes: i64) -> Option<SystemTime> {
     Some(UNIX_EPOCH + Duration::from_secs((NOW as i64 + minutes * 60) as u64))
+}
+
+fn home() -> PathBuf {
+    std::env::temp_dir().join("woodie")
 }
 
 fn now() -> SystemTime {
@@ -107,26 +111,29 @@ fn main() {
         });
         describe!("cujo::format::display_dir", {
             context!("with the Downloads folder", {
-                before_each!(result: String = display_dir(Path::new("/Users/woodie/Downloads"), Path::new("/Users/woodie")));
+                before_each!(result: String = display_dir(&home().join("Downloads"), &home()));
 
-                it!("shortens home to ~ and ends in a slash", {
-                    expect(result).to(equal("~/Downloads/"));
+                it!("shortens home to ~ and ends in a separator", {
+                    expect(result).to(equal(format!("~{SEP}Downloads{SEP}")));
                 });
             });
 
             context!("with a folder outside home", {
-                before_each!(result: String = display_dir(Path::new("/tmp/scans"), Path::new("/Users/woodie")));
+                before_each!(result: String = display_dir(&std::env::temp_dir().join("scans"), &home()));
 
                 it!("shows the full path", {
-                    expect(result).to(equal("/tmp/scans/"));
+                    expect(result).to(equal(format!(
+                        "{}{SEP}",
+                        std::env::temp_dir().join("scans").display()
+                    )));
                 });
             });
 
             context!("with home itself", {
-                before_each!(result: String = display_dir(Path::new("/Users/woodie"), Path::new("/Users/woodie")));
+                before_each!(result: String = display_dir(&home(), &home()));
 
-                it!("shows ~/", {
-                    expect(result).to(equal("~/"));
+                it!("shows ~ and a separator", {
+                    expect(result).to(equal(format!("~{SEP}")));
                 });
             });
         });

@@ -31,3 +31,7 @@ harness = false
 [[test]]
 name = "format"
 harness = false
+
+[[test]]
+name = "end_to_end"
+harness = false
