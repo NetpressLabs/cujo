@@ -29,14 +29,6 @@ address is never saved. Each scan is listed with its size and age.
 
 <img src="docs/example.png" width="608" height="258">
 
-To take the scans off the server:
-
-```
-% cujo move
-Moving 1797460314.pdf to ~/Downloads/
-Moving 1797452567.pdf to ~/Downloads/
-```
-
 ## Commands
 
 | Command | What it does |
